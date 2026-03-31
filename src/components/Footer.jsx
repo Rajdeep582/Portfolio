@@ -22,7 +22,15 @@ const Footer = () => {
             {['Home', 'About', 'Projects', 'Skills', 'Journey', 'Contact'].map((item) => (
               <button
                 key={item}
-                onClick={() => document.getElementById(item.toLowerCase())?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => {
+                  const el = document.getElementById(item.toLowerCase());
+                  if (el) {
+                    window.scrollTo({
+                      top: el.getBoundingClientRect().top + window.scrollY - 80,
+                      behavior: 'smooth',
+                    });
+                  }
+                }}
                 className="hover:text-neon-blue transition-colors duration-300"
               >
                 {item}

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { GraduationCap, Code2, Cpu, Globe, Rocket, Heart, Sparkles, BookOpen, ExternalLink } from 'lucide-react';
+import { GraduationCap, Code2, Cpu, Globe, Rocket, Heart, Sparkles, BookOpen } from 'lucide-react';
 
 const IconLeetCode = ({ size, style }) => (
   <svg width={size} height={size} style={style} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">

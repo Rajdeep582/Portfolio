@@ -12,9 +12,9 @@ const fadeUp = {
 };
 
 const stats = [
-  { value: '4+', label: 'Projects Built', icon: '🚀' },
-  { value: 'B.Tech', label: 'CSE Graduate', icon: '🎓' },
-  { value: '2025', label: 'Graduating', icon: '📅' },
+  { value: '6+', label: 'Projects Built', icon: '🚀' },
+  { value: 'B.Tech', label: 'CSE (AIML)', icon: '🎓' },
+  { value: '2025', label: 'Graduated', icon: '📅' },
   { value: '∞', label: 'Curiosity Level', icon: '✨' },
 ];
 
@@ -33,15 +33,15 @@ const highlights = [
     border: 'border-neon-purple/20',
     iconColor: 'text-neon-purple',
     title: 'CS Fundamentals',
-    desc: 'Strong foundation in DSA, DBMS, and system design — the backbone of every great software engineer.',
+    desc: 'Strong foundation in DSA, DBMS, OOP, and Networking — the backbone of every great software engineer.',
   },
   {
     icon: Heart,
     color: 'from-neon-cyan/20 to-neon-cyan/5',
     border: 'border-neon-cyan/20',
     iconColor: 'text-neon-cyan',
-    title: 'Spiritual Technologist',
-    desc: 'Balancing code with consciousness — seeking clarity in logic and meaning beyond the terminal.',
+    title: 'Inner Engineering',
+    desc: 'I am not the body, not even the mind. Merging pure awareness with technology to break boundaries and transcend limits.',
   },
 ];
 
@@ -73,7 +73,7 @@ const About = () => {
           <div className="w-24 h-1 bg-gradient-to-r from-neon-blue to-neon-purple mx-auto rounded-full" />
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           {/* Left: Text */}
           <div className="space-y-6">
             <motion.div
@@ -91,9 +91,11 @@ const About = () => {
               </div>
               <p className="text-slate-300 leading-relaxed text-base">
                 Hey! I&apos;m <span className="text-neon-blue font-semibold">Rajdeep Biswas</span>, a passionate
-                software developer and final-year B.Tech CSE student at{' '}
-                <span className="text-neon-purple font-semibold">Brainware University</span> (graduating July 2025).
-                I thrive at the intersection of backend engineering, artificial intelligence, and purposeful problem-solving.
+                software developer and B.Tech CSE (AIML) graduate from{' '}
+                <span className="text-neon-purple font-semibold">Brainware University</span> (Class of 2025).
+                I specialize in <span className="text-neon-cyan font-semibold">Java Full-Stack development</span> and 
+                have a strong, practical command over the <span className="text-neon-blue font-semibold">MERN stack</span>, 
+                having built numerous impactful projects across these dynamic technologies.
               </p>
             </motion.div>
 
@@ -105,10 +107,10 @@ const About = () => {
               className="glass-card rounded-2xl p-6 border border-neon-purple/10"
             >
               <p className="text-slate-300 leading-relaxed text-base">
-                My core stack revolves around <span className="text-neon-cyan font-semibold">Java & Spring Boot</span>{' '}
-                for building robust backend systems, paired with <span className="text-neon-blue font-semibold">Python</span>{' '}
-                for AI/ML exploration. I love designing clean APIs, intelligent systems, and full-stack experiences
-                that actually make a difference.
+                My technical curiosity extends deeply into the realm of Artificial Intelligence. I am highly specialized in 
+                <span className="text-neon-cyan font-semibold"> building, training, and exploring</span> cutting-edge 
+                <span className="text-neon-blue font-semibold"> AI models</span>, constantly pushing the boundaries of 
+                intelligent and data-driven solutions.
               </p>
             </motion.div>
 
@@ -120,10 +122,9 @@ const About = () => {
               className="glass-card rounded-2xl p-6 border border-neon-cyan/10"
             >
               <p className="text-slate-300 leading-relaxed text-base">
-                Beyond code, I&apos;m drawn to{' '}
-                <span className="text-neon-purple font-semibold">spiritual philosophy</span> seeking Nirvana
-                through mindful living and purposeful action. I believe the best engineers are also thoughtful
-                human beings who understand the &quot;why&quot; behind what they build.
+                Beyond development and AI, I am actively diving into the dynamic field of 
+                <span className="text-neon-purple font-semibold"> Cybersecurity</span>. I am passionately learning and 
+                exploring modern security principles to understand how to build robust, resilient, and secure digital landscapes.
               </p>
             </motion.div>
 

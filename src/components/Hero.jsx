@@ -71,11 +71,23 @@ const Hero = () => {
   useParticles(canvasRef);
 
   const scrollToProjects = () => {
-    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+    const el = document.getElementById('projects');
+    if (el) {
+      window.scrollTo({
+        top: el.getBoundingClientRect().top + window.scrollY - 80,
+        behavior: 'smooth',
+      });
+    }
   };
 
   const scrollToContact = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    const el = document.getElementById('contact');
+    if (el) {
+      window.scrollTo({
+        top: el.getBoundingClientRect().top + window.scrollY - 80,
+        behavior: 'smooth',
+      });
+    }
   };
 
   return (
@@ -123,7 +135,7 @@ const Hero = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="text-xl sm:text-2xl lg:text-3xl font-light text-slate-300 mb-3 h-10"
+              className="text-xl sm:text-2xl lg:text-3xl font-light text-slate-300 mb-3 h-16 sm:h-10"
             >
               <TypeAnimation
                 sequence={[
@@ -247,35 +259,35 @@ const Hero = () => {
 
             {/* Floating badges */}
             <motion.div
-              className="absolute -right-4 top-8 glass px-3 py-2 rounded-xl border border-neon-cyan/20 text-xs font-mono text-neon-cyan"
+              className="absolute -right-2 sm:-right-4 top-8 glass px-2 sm:px-3 py-1 sm:py-2 rounded-lg sm:rounded-xl border border-neon-cyan/20 text-[10px] sm:text-xs font-mono text-neon-cyan"
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 3, repeat: Infinity, delay: 0.5 }}
             >
               🛡️ Cyber Security
             </motion.div>
             <motion.div
-              className="absolute -left-8 bottom-12 glass px-3 py-2 rounded-xl border border-neon-purple/20 text-xs font-mono text-neon-purple"
+              className="absolute -left-4 sm:-left-8 bottom-12 glass px-2 sm:px-3 py-1 sm:py-2 rounded-lg sm:rounded-xl border border-neon-purple/20 text-[10px] sm:text-xs font-mono text-neon-purple"
               animate={{ y: [0, 8, 0] }}
               transition={{ duration: 3, repeat: Infinity, delay: 1 }}
             >
               🌐 MERN Stack
             </motion.div>
             <motion.div
-              className="absolute -right-6 bottom-6 glass px-3 py-2 rounded-xl border border-neon-blue/20 text-xs font-mono text-neon-blue"
+              className="absolute -right-2 sm:-right-6 bottom-6 glass px-2 sm:px-3 py-1 sm:py-2 rounded-lg sm:rounded-xl border border-neon-blue/20 text-[10px] sm:text-xs font-mono text-neon-blue"
               animate={{ y: [0, -6, 0] }}
               transition={{ duration: 3, repeat: Infinity, delay: 0.2 }}
             >
               🤖 AI Engineer
             </motion.div>
             <motion.div
-              className="absolute -left-6 top-6 glass px-3 py-2 rounded-xl border border-orange-400/20 text-xs font-mono text-orange-400"
+              className="absolute -left-2 sm:-left-6 top-6 glass px-2 sm:px-3 py-1 sm:py-2 rounded-lg sm:rounded-xl border border-orange-400/20 text-[10px] sm:text-xs font-mono text-orange-400"
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 3.5, repeat: Infinity, delay: 0.8 }}
             >
               ☕ Java
             </motion.div>
             <motion.div
-              className="absolute left-1/2 -translate-x-1/2 -bottom-8 glass px-3 py-2 rounded-xl border border-green-400/20 text-xs font-mono text-green-400"
+              className="absolute left-1/2 -translate-x-1/2 -bottom-6 sm:-bottom-8 glass px-2 sm:px-3 py-1 sm:py-2 rounded-lg sm:rounded-xl border border-green-400/20 text-[10px] sm:text-xs font-mono text-green-400"
               animate={{ y: [0, 7, 0] }}
               transition={{ duration: 3.2, repeat: Infinity, delay: 1.4 }}
             >

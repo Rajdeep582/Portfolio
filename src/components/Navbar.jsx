@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Menu, X, Code2 } from 'lucide-react';
 
 const navLinks = [
@@ -34,8 +34,19 @@ const Navbar = () => {
 
   const handleNavClick = (href) => {
     setIsOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    const element = document.querySelector(href);
+    if (element) {
+      const offset = 80; // Navbar height
+      const bodyRect = document.body.getBoundingClientRect().top;
+      const elementRect = element.getBoundingClientRect().top;
+      const elementPosition = elementRect - bodyRect;
+      const offsetPosition = elementPosition - offset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    }
   };
 
   return (
@@ -95,47 +106,37 @@ const Navbar = () => {
           </div>
 
           {/* Mobile menu button */}
-          <motion.button
-            className="md:hidden text-white p-2"
+          <button
+            className="md:hidden text-white p-2 relative z-[60] active:scale-95 transition-transform"
             onClick={() => setIsOpen(!isOpen)}
-            whileTap={{ scale: 0.9 }}
+            aria-label="Toggle menu"
           >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </motion.button>
+            {isOpen ? <X size={24} className="pointer-events-none" /> : <Menu size={24} className="pointer-events-none" />}
+          </button>
         </div>
       </div>
 
       {/* Mobile Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden nav-glass border-t border-neon-blue/10"
-          >
-            <div className="px-4 py-4 space-y-3">
-              {navLinks.map((link, i) => (
-                <motion.button
-                  key={link.href}
-                  onClick={() => handleNavClick(link.href)}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                  className={`block w-full text-left py-2 px-3 rounded-lg text-sm font-medium transition-colors ${
-                    activeSection === link.href.slice(1)
-                      ? 'text-neon-blue bg-neon-blue/10'
-                      : 'text-slate-400 hover:text-white hover:bg-white/5'
-                  }`}
-                >
-                  {link.label}
-                </motion.button>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div
+        className={`md:hidden absolute top-full left-0 w-full nav-glass overflow-hidden transition-all duration-500 border-t border-neon-blue/10`}
+        style={{ maxHeight: isOpen ? '400px' : '0', opacity: isOpen ? 1 : 0 }}
+      >
+        <div className="px-4 py-4 space-y-3">
+          {navLinks.map((link, i) => (
+            <button
+              key={link.href}
+              onClick={() => handleNavClick(link.href)}
+              className={`block w-full text-left py-2 px-3 rounded-lg text-sm font-medium transition-colors ${
+                activeSection === link.href.slice(1)
+                  ? 'text-neon-blue bg-neon-blue/10'
+                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              {link.label}
+            </button>
+          ))}
+        </div>
+      </div>
     </motion.nav>
   );
 };

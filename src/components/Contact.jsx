@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Send, GitBranch, Link, Mail, MapPin, Phone, CheckCircle, AlertCircle } from 'lucide-react';
+import { Send, GitBranch, Link, Mail, MapPin, Phone, CheckCircle } from 'lucide-react';
 
 const socials = [
   {
@@ -80,7 +80,7 @@ const Contact = () => {
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-5 gap-10">
+        <div className="grid lg:grid-cols-5 gap-8 lg:gap-10">
           {/* Left Info Panel */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
