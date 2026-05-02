@@ -135,9 +135,9 @@ const Journey = () => {
             ease: 'none',
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: 'top 40%',
-              end: 'bottom 60%',
-              scrub: 1,
+              start: 'top 20%',
+              end: 'bottom 80%',
+              scrub: 0.5,
             },
           }
         );
@@ -147,13 +147,13 @@ const Journey = () => {
         if (!el) return;
         const isLeft = i % 2 === 0;
         gsap.from(el, {
-          x: isLeft ? -80 : 80,
+          x: isLeft ? -40 : 40,
           opacity: 0,
-          duration: 0.9,
-          ease: 'power3.out',
+          duration: 0.6,
+          ease: 'power2.out',
           scrollTrigger: {
             trigger: el,
-            start: 'top 85%',
+            start: 'top 92%',
             toggleActions: 'play none none reverse',
           },
         });
@@ -167,10 +167,9 @@ const Journey = () => {
     <section
       id="journey"
       ref={sectionRef}
-      className="relative py-28 overflow-hidden bg-void/30 backdrop-blur-[2px]"
+      className="relative py-28 overflow-hidden bg-transparent backdrop-blur-[1px]"
     >
-      {/* Dynamic cinematic environment fade overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-void/80 to-transparent pointer-events-none" style={{ zIndex: 0 }} />
+
       {/* Decorative elements */}
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-mint/20 to-transparent" />
       <div className="section-divider absolute bottom-0 left-0 w-full" />
@@ -182,27 +181,20 @@ const Journey = () => {
           <span className="text-mint/60 font-mono text-xs tracking-[0.3em] uppercase mb-4 block">
             04 — Milestone
           </span>
-          <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-[#ccd6f6] mb-5">
-            Life <span className="text-transparent bg-clip-text bg-gradient-to-r from-mint to-neon-blue">Journey</span>
+          <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-white mb-5 text-sharp">
+            Life <span className="text-transparent bg-clip-text bg-gradient-to-r from-mint to-neon-blue text-glow-mint">Journey</span>
           </h2>
-          <div className="w-20 h-[2px] bg-gradient-to-r from-transparent via-mint/50 to-transparent mx-auto" />
+          <div className="w-20 h-[2px] bg-gradient-to-r from-transparent via-mint to-transparent mx-auto opacity-50" />
         </div>
 
         <div className="relative">
-          {/* Central line */}
+          {/* Responsive Cinematic Timeline Line */}
           <div
             ref={timelineLineRef}
-            className="absolute left-1/2 top-0 bottom-0 w-[1px] -translate-x-1/2 hidden sm:block origin-top"
+            className="absolute left-6 sm:left-1/2 top-0 bottom-0 w-[2px] sm:w-[1px] -translate-x-1/2 origin-top"
             style={{
-              background: 'linear-gradient(180deg, #c9a96e, #64ffda, #ffb7c5, #8892b0, #c9a96e, #64ffda, #ffb7c5)',
-            }}
-          />
-
-          {/* Mobile line */}
-          <div
-            className="absolute left-6 top-0 bottom-0 w-[1px] sm:hidden"
-            style={{
-              background: 'linear-gradient(180deg, #c9a96e, #64ffda, #ffb7c5, #8892b0, #c9a96e)',
+              background: 'linear-gradient(180deg, #64ffda, #00d4ff, #8892b0, #64ffda, #00d4ff, #8892b0)',
+              boxShadow: '0 0 15px rgba(100,255,218,0.2)'
             }}
           />
 
@@ -236,13 +228,13 @@ const Journey = () => {
                           {m.year}
                         </span>
                       </div>
-                      <h3 className="font-display font-bold text-[17px] text-[#ccd6f6] mb-1">
+                      <h3 className="font-display font-bold text-[17px] text-white mb-1 text-sharp">
                         {m.title}
                       </h3>
                       <p className="text-sm font-medium mb-3" style={{ color: m.color, opacity: 0.7 }}>
                         {m.subtitle}
                       </p>
-                      <p className="text-xs sm:text-[13px] text-steel/60 leading-relaxed mb-4">{m.description}</p>
+                      <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed mb-4 text-sharp">{m.description}</p>
                       <div className={`flex flex-wrap gap-1.5 ${isLeft ? 'sm:justify-end' : ''}`}>
                         {m.tags.map((t) => (
                           <span

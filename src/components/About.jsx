@@ -111,10 +111,9 @@ const About = () => {
     <section
       id="about"
       ref={sectionRef}
-      className="relative min-h-screen py-28 overflow-hidden bg-void/30 backdrop-blur-[2px]"
+      className="relative min-h-screen py-28 overflow-hidden bg-transparent backdrop-blur-[1px]"
     >
-      {/* Dynamic cinematic environment fade overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-void/80 to-transparent pointer-events-none" style={{ zIndex: 0 }} />
+
       {/* Decorative elements */}
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-mint/20 to-transparent" />
       <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-neon-blue/20 to-transparent" />
@@ -127,10 +126,10 @@ const About = () => {
           <span className="text-mint/60 font-mono text-xs tracking-[0.3em] uppercase mb-4 block">
             01 — About Me
           </span>
-          <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-[#ccd6f6] mb-5">
-            Who <span className="text-transparent bg-clip-text bg-gradient-to-r from-mint to-neon-blue">Am I?</span>
+          <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-white mb-5 text-sharp">
+            Who <span className="text-transparent bg-clip-text bg-gradient-to-r from-mint to-neon-blue text-glow-mint">Am I?</span>
           </h2>
-          <div className="w-20 h-[2px] bg-gradient-to-r from-transparent via-mint/50 to-transparent mx-auto" />
+          <div className="w-20 h-[2px] bg-gradient-to-r from-transparent via-mint to-transparent mx-auto opacity-50" />
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
@@ -144,14 +143,14 @@ const About = () => {
                 <div className="w-10 h-10 rounded-xl bg-gold/10 flex items-center justify-center">
                   <User size={18} className="text-gold" />
                 </div>
-                <h3 className="font-display font-bold text-lg text-[#ccd6f6]">The Developer</h3>
+                <h3 className="font-display font-bold text-lg text-white text-sharp">The Developer</h3>
               </div>
-              <p className="text-steel leading-relaxed text-[15px]">
-                Hey! I&apos;m <span className="text-gold font-semibold">Rajdeep Biswas</span>, a passionate
+              <p className="text-slate-300 leading-relaxed text-[15px] text-sharp">
+                Hey! I&apos;m <span className="text-gold font-semibold text-glow-gold">Rajdeep Biswas</span>, a passionate
                 software developer and B.Tech CSE (AIML) graduate from{' '}
-                <span className="text-mint font-semibold">Brainware University</span> (Class of 2025).
-                I specialize in <span className="text-gold-light font-semibold">Java Full-Stack development</span> and
-                have a strong, practical command over the <span className="text-mint font-semibold">MERN stack</span>,
+                <span className="text-mint font-semibold text-glow-mint">Brainware University</span> (Class of 2025).
+                I specialize in <span className="text-gold-light font-semibold text-glow-gold">Java Full-Stack development</span> and
+                have a strong, practical command over the <span className="text-mint font-semibold text-glow-mint">MERN stack</span>,
                 having built numerous impactful projects across these dynamic technologies.
               </p>
             </div>
@@ -160,10 +159,10 @@ const About = () => {
               ref={(el) => (cardsRef.current[1] = el)}
               className="glass-card rounded-2xl p-7 border border-mint/8"
             >
-              <p className="text-steel leading-relaxed text-[15px]">
+              <p className="text-slate-300 leading-relaxed text-[15px] text-sharp">
                 My technical curiosity extends deeply into the realm of Artificial Intelligence. I am highly specialized in
-                <span className="text-gold-light font-semibold"> building, training, and exploring</span> cutting-edge
-                <span className="text-mint font-semibold"> AI models</span>, constantly pushing the boundaries of
+                <span className="text-gold-light font-semibold text-glow-gold"> building, training, and exploring</span> cutting-edge
+                <span className="text-mint font-semibold text-glow-mint"> AI models</span>, constantly pushing the boundaries of
                 intelligent and data-driven solutions.
               </p>
             </div>
@@ -172,9 +171,9 @@ const About = () => {
               ref={(el) => (cardsRef.current[2] = el)}
               className="glass-card rounded-2xl p-7 border border-sakura/8"
             >
-              <p className="text-steel leading-relaxed text-[15px]">
+              <p className="text-slate-300 leading-relaxed text-[15px] text-sharp">
                 Beyond development and AI, I am actively diving into the dynamic field of
-                <span className="text-sakura font-semibold"> Cybersecurity</span>. I am passionately learning and
+                <span className="text-sakura font-semibold text-shadow-lg"> Cybersecurity</span>. I am passionately learning and
                 exploring modern security principles to understand how to build robust, resilient, and secure digital landscapes.
               </p>
             </div>
@@ -232,8 +231,8 @@ const About = () => {
                   <h.icon size={20} style={{ color: h.color }} />
                 </div>
                 <div>
-                  <h4 className="font-display font-bold text-[#ccd6f6] mb-1">{h.title}</h4>
-                  <p className="text-steel/70 text-sm leading-relaxed">{h.desc}</p>
+                  <h4 className="font-display font-bold text-white mb-1 text-sharp">{h.title}</h4>
+                  <p className="text-slate-400 text-sm leading-relaxed text-sharp">{h.desc}</p>
                 </div>
               </motion.div>
             ))}

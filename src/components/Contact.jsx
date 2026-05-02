@@ -102,7 +102,7 @@ const Contact = () => {
     <section
       id="contact"
       ref={sectionRef}
-      className="relative py-28 overflow-hidden bg-void/30 backdrop-blur-[2px]"
+      className="relative py-28 overflow-hidden bg-transparent backdrop-blur-[1px]"
     >
       {/* Dynamic cinematic environment fade overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-void/80 to-transparent pointer-events-none" style={{ zIndex: 0 }} />

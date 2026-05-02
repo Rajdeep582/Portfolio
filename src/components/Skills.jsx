@@ -66,7 +66,7 @@ const SkillBar = ({ skill, inView, index }) => (
     <div className="flex justify-between items-center mb-2">
       <div className="flex items-center gap-2">
         <span className="text-base">{skill.icon}</span>
-        <span className="text-sm font-medium text-[#ccd6f6]/80 group-hover:text-[#ccd6f6] transition-colors">
+        <span className="text-sm font-bold text-white group-hover:text-mint transition-colors text-sharp">
           {skill.name}
         </span>
       </div>
@@ -164,10 +164,9 @@ const Skills = () => {
     <section
       id="skills"
       ref={sectionRef}
-      className="relative py-28 overflow-hidden bg-void/30 backdrop-blur-[2px]"
+      className="relative py-32 overflow-hidden bg-transparent backdrop-blur-[1px]"
     >
-      {/* Dynamic cinematic environment fade overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-void/80 to-transparent pointer-events-none" style={{ zIndex: 0 }} />
+
       {/* Decorative elements */}
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-mint/20 to-transparent" />
       <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-neon-blue/20 to-transparent" />
@@ -178,11 +177,11 @@ const Skills = () => {
           <span className="text-gold/60 font-mono text-xs tracking-[0.3em] uppercase mb-4 block">
             03 — Skills
           </span>
-          <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-[#ccd6f6] mb-5">
-            My <span className="text-transparent bg-clip-text bg-gradient-to-r from-mint to-neon-blue">Arsenal</span>
+          <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-white mb-5 text-sharp">
+            My <span className="text-transparent bg-clip-text bg-gradient-to-r from-mint to-neon-blue text-glow-mint">Arsenal</span>
           </h2>
-          <div className="w-20 h-[2px] bg-gradient-to-r from-transparent via-mint/50 to-transparent mx-auto mb-5" />
-          <p className="text-steel/60 max-w-xl mx-auto text-sm">
+          <div className="w-20 h-[2px] bg-gradient-to-r from-transparent via-mint to-transparent mx-auto mb-5 opacity-50" />
+          <p className="text-slate-400 max-w-xl mx-auto text-sm text-sharp">
             Technologies I&apos;ve mastered and domains I&apos;m constantly leveling up in.
           </p>
         </div>

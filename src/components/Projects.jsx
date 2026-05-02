@@ -128,8 +128,8 @@ const ProjectCard = ({ project }) => {
               </div>
               <div>
                 <h3
-                  className="font-display font-bold text-xl transition-colors duration-300"
-                  style={{ color: isHovered ? project.color.primary : '#ccd6f6' }}
+                  className="font-display font-bold text-xl transition-colors duration-300 text-sharp"
+                  style={{ color: isHovered ? project.color.primary : '#ffffff' }}
                 >
                   {project.title}
                 </h3>
@@ -150,7 +150,7 @@ const ProjectCard = ({ project }) => {
             </div>
           </div>
 
-          <p className="text-steel/70 text-sm leading-relaxed mb-6 flex-1">{project.description}</p>
+          <p className="text-slate-300 text-sm leading-relaxed mb-6 flex-1 text-sharp">{project.description}</p>
 
           <div className="flex flex-wrap gap-2 mb-8">
             {project.tech.map((t) => (
@@ -252,10 +252,9 @@ const Projects = () => {
     <section
       id="projects"
       ref={sectionRef}
-      className="relative py-28 overflow-hidden bg-void/30 backdrop-blur-[2px]"
+      className="relative py-28 overflow-hidden bg-transparent backdrop-blur-[2px]"
     >
-      {/* Dynamic cinematic environment fade overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-void/80 to-transparent pointer-events-none" style={{ zIndex: 0 }} />
+
       {/* Decorative elements */}
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-mint/20 to-transparent" />
       <div className="absolute top-1/2 left-0 w-[400px] h-[400px] rounded-full bg-mint/[0.02] blur-[120px] -translate-y-1/2" />
@@ -266,11 +265,11 @@ const Projects = () => {
           <span className="text-mint/60 font-mono text-xs tracking-[0.3em] uppercase mb-4 block">
             02 — Projects
           </span>
-          <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-[#ccd6f6] mb-5">
-            What I&apos;ve <span className="text-transparent bg-clip-text bg-gradient-to-r from-mint to-neon-blue">Built</span>
+          <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-white mb-5 text-sharp">
+            What I&apos;ve <span className="text-transparent bg-clip-text bg-gradient-to-r from-mint to-neon-blue text-glow-mint">Built</span>
           </h2>
-          <div className="w-20 h-[2px] bg-gradient-to-r from-transparent via-mint/50 to-transparent mx-auto mb-5" />
-          <p className="text-steel/60 max-w-xl mx-auto text-sm">
+          <div className="w-20 h-[2px] bg-gradient-to-r from-transparent via-mint to-transparent mx-auto mb-5 opacity-50" />
+          <p className="text-slate-400 max-w-xl mx-auto text-sm text-sharp">
             A curated selection of projects showcasing problem-solving, clean architecture, and modern tech stacks.
           </p>
         </div>

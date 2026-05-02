@@ -71,7 +71,7 @@ const Navbar = () => {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
+        <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <motion.div
             className="flex items-center gap-2 group cursor-pointer"
@@ -79,10 +79,10 @@ const Navbar = () => {
             onClick={() => handleNavClick('#home')}
           >
             <div className="relative">
-              <Code2 size={24} className="text-mint" />
+              <Code2 size={20} className="text-mint sm:size-6" />
               <div className="absolute inset-0 rounded-full blur-md bg-mint/20 animate-breathe" />
             </div>
-            <span className="font-display font-bold text-lg text-transparent bg-clip-text bg-gradient-to-r from-mint to-neon-blue tracking-wider">
+            <span className="font-display font-bold text-base sm:text-lg text-transparent bg-clip-text bg-gradient-to-r from-mint to-neon-blue tracking-wider">
               R.Biswas
             </span>
           </motion.div>
@@ -115,26 +115,26 @@ const Navbar = () => {
 
           {/* Mobile menu button */}
           <button
-            className="md:hidden text-mint p-2 relative z-[60] active:scale-95 transition-transform"
+            className="md:hidden text-mint p-2 relative z-[60] active:scale-95 transition-transform min-w-[44px] min-h-[44px] flex items-center justify-center"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >
-            {isOpen ? <X size={22} /> : <Menu size={22} />}
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
 
       {/* Mobile Menu */}
       <div
-        className="md:hidden absolute top-full left-0 w-full bg-void/95 backdrop-blur-xl overflow-hidden transition-all duration-500 border-t border-mint/10"
-        style={{ maxHeight: isOpen ? '400px' : '0', opacity: isOpen ? 1 : 0 }}
+        className="md:hidden absolute top-full left-0 w-full bg-void/98 backdrop-blur-xl overflow-hidden transition-all duration-500 border-t border-mint/10"
+        style={{ maxHeight: isOpen ? '500px' : '0', opacity: isOpen ? 1 : 0 }}
       >
-        <div className="px-4 py-4 space-y-2">
+        <div className="px-4 py-4 space-y-2 pb-safe">
           {navLinks.map((link) => (
             <button
               key={link.href}
               onClick={() => handleNavClick(link.href)}
-              className={`block w-full text-left py-2.5 px-4 rounded-lg text-sm font-medium tracking-wider transition-all duration-300 ${
+              className={`block w-full text-left py-3 px-4 rounded-xl text-base font-medium tracking-wider transition-all duration-300 min-h-[48px] flex items-center ${
                 activeSection === link.href.slice(1)
                   ? 'text-mint bg-mint/10'
                   : 'text-steel hover:text-mint hover:bg-white/5'
@@ -143,6 +143,11 @@ const Navbar = () => {
               {link.label}
             </button>
           ))}
+          <button
+            onClick={() => handleNavClick('#contact')}
+            className="w-full mt-4 py-3 px-4 rounded-xl border border-mint/30 text-mint text-sm font-semibold tracking-wider uppercase bg-mint/5 text-center min-h-[48px]">
+            Let's Connect
+          </button>
         </div>
       </div>
     </nav>

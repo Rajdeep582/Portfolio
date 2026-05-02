@@ -27,12 +27,11 @@ function App() {
     window.scrollTo(0, 0);
 
     const lenis = new Lenis({
-      lerp: 0.08, // Much more fluid and responsive than fixed duration
-      wheelMultiplier: 1, // Native wheel speed
+      lerp: 0.1, // Slightly more responsive
+      wheelMultiplier: 1.1, // Smooth wheel gain
       smoothWheel: true,
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      touchMultiplier: 2,
+      touchMultiplier: 1.5,
+      infinite: false,
     });
 
     lenis.on('scroll', ScrollTrigger.update);
@@ -56,7 +55,7 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-void relative overflow-x-hidden">
+    <div className="min-h-screen bg-transparent relative overflow-x-hidden">
       {/* Film grain texture */}
       <div className="noise-overlay" />
 
