@@ -1,15 +1,10 @@
+import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
 import { User, Cpu, BookOpen, Heart } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 60 },
-  visible: (i = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, delay: i * 0.15, ease: 'easeOut' },
-  }),
-};
+gsap.registerPlugin(ScrollTrigger);
 
 const stats = [
   { value: '6+', label: 'Projects Built', icon: '🚀' },
@@ -21,177 +16,224 @@ const stats = [
 const highlights = [
   {
     icon: Cpu,
-    color: 'from-neon-blue/20 to-neon-blue/5',
-    border: 'border-neon-blue/20',
-    iconColor: 'text-neon-blue',
+    color: '#64ffda',
     title: 'Backend & AI Focus',
     desc: 'Specializing in Java, Spring Boot, REST APIs, and AI/ML systems that solve real problems.',
   },
   {
     icon: BookOpen,
-    color: 'from-neon-purple/20 to-neon-purple/5',
-    border: 'border-neon-purple/20',
-    iconColor: 'text-neon-purple',
+    color: '#64ffda',
     title: 'CS Fundamentals',
     desc: 'Strong foundation in DSA, DBMS, OOP, and Networking — the backbone of every great software engineer.',
   },
   {
     icon: Heart,
-    color: 'from-neon-cyan/20 to-neon-cyan/5',
-    border: 'border-neon-cyan/20',
-    iconColor: 'text-neon-cyan',
+    color: '#ffb7c5',
     title: 'Inner Engineering',
     desc: 'I am not the body, not even the mind. Merging pure awareness with technology to break boundaries and transcend limits.',
   },
 ];
 
 const About = () => {
-  const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
+  const sectionRef = useRef(null);
+  const headerRef = useRef(null);
+  const cardsRef = useRef([]);
+  const statsRef = useRef(null);
+  const highlightsRef = useRef([]);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(headerRef.current.children, {
+        y: 60,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: headerRef.current,
+          start: 'top 80%',
+          toggleActions: 'play none none reverse',
+        },
+      });
+
+      cardsRef.current.forEach((card, i) => {
+        if (!card) return;
+        gsap.from(card, {
+          y: 80,
+          opacity: 0,
+          duration: 0.9,
+          delay: i * 0.12,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 85%',
+            toggleActions: 'play none none reverse',
+          },
+        });
+      });
+
+      if (statsRef.current) {
+        gsap.from(statsRef.current.children, {
+          scale: 0.8,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.1,
+          ease: 'back.out(1.5)',
+          scrollTrigger: {
+            trigger: statsRef.current,
+            start: 'top 80%',
+            toggleActions: 'play none none reverse',
+          },
+        });
+      }
+
+      highlightsRef.current.forEach((hl, i) => {
+        if (!hl) return;
+        gsap.from(hl, {
+          x: 60,
+          opacity: 0,
+          duration: 0.8,
+          delay: i * 0.15,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: hl,
+            start: 'top 85%',
+            toggleActions: 'play none none reverse',
+          },
+        });
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <section id="about" ref={ref} className="relative min-h-screen py-24 bg-dark-800 overflow-hidden">
-      {/* Background effects */}
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-neon-blue/30 to-transparent" />
-      <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-neon-purple/30 to-transparent" />
-      <div className="absolute -top-40 -right-40 w-80 h-80 rounded-full bg-neon-purple/5 blur-[80px]" />
-      <div className="absolute -bottom-40 -left-40 w-80 h-80 rounded-full bg-neon-blue/5 blur-[80px]" />
+    <section
+      id="about"
+      ref={sectionRef}
+      className="relative min-h-screen py-28 overflow-hidden bg-void/30 backdrop-blur-[2px]"
+    >
+      {/* Dynamic cinematic environment fade overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-void/80 to-transparent pointer-events-none" style={{ zIndex: 0 }} />
+      {/* Decorative elements */}
+      <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-mint/20 to-transparent" />
+      <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-neon-blue/20 to-transparent" />
+      <div className="absolute -top-40 -right-40 w-[400px] h-[400px] rounded-full bg-mint/[0.03] blur-[100px]" />
+      <div className="absolute -bottom-40 -left-40 w-[400px] h-[400px] rounded-full bg-mint/[0.02] blur-[100px]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section header */}
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          animate={inView ? 'visible' : 'hidden'}
-          className="text-center mb-16"
-        >
-          <span className="text-neon-blue font-mono text-sm tracking-widest uppercase mb-3 block">
-            01. About Me
+        {/* Header */}
+        <div ref={headerRef} className="text-center mb-20">
+          <span className="text-mint/60 font-mono text-xs tracking-[0.3em] uppercase mb-4 block">
+            01 — About Me
           </span>
-          <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-white mb-4">
-            Who <span className="gradient-text">Am I?</span>
+          <h2 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-[#ccd6f6] mb-5">
+            Who <span className="text-transparent bg-clip-text bg-gradient-to-r from-mint to-neon-blue">Am I?</span>
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-neon-blue to-neon-purple mx-auto rounded-full" />
-        </motion.div>
+          <div className="w-20 h-[2px] bg-gradient-to-r from-transparent via-mint/50 to-transparent mx-auto" />
+        </div>
 
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          {/* Left: Text */}
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+          {/* Left: Text cards */}
           <div className="space-y-6">
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              animate={inView ? 'visible' : 'hidden'}
-              custom={1}
-              className="glass-card rounded-2xl p-6 border border-neon-blue/10"
+            <div
+              ref={(el) => (cardsRef.current[0] = el)}
+              className="glass-card rounded-2xl p-7 border border-gold/8"
             >
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-neon-blue/10 flex items-center justify-center">
-                  <User size={20} className="text-neon-blue" />
+                <div className="w-10 h-10 rounded-xl bg-gold/10 flex items-center justify-center">
+                  <User size={18} className="text-gold" />
                 </div>
-                <h3 className="font-display font-bold text-xl text-white">The Developer</h3>
+                <h3 className="font-display font-bold text-lg text-[#ccd6f6]">The Developer</h3>
               </div>
-              <p className="text-slate-300 leading-relaxed text-base">
-                Hey! I&apos;m <span className="text-neon-blue font-semibold">Rajdeep Biswas</span>, a passionate
+              <p className="text-steel leading-relaxed text-[15px]">
+                Hey! I&apos;m <span className="text-gold font-semibold">Rajdeep Biswas</span>, a passionate
                 software developer and B.Tech CSE (AIML) graduate from{' '}
-                <span className="text-neon-purple font-semibold">Brainware University</span> (Class of 2025).
-                I specialize in <span className="text-neon-cyan font-semibold">Java Full-Stack development</span> and 
-                have a strong, practical command over the <span className="text-neon-blue font-semibold">MERN stack</span>, 
+                <span className="text-mint font-semibold">Brainware University</span> (Class of 2025).
+                I specialize in <span className="text-gold-light font-semibold">Java Full-Stack development</span> and
+                have a strong, practical command over the <span className="text-mint font-semibold">MERN stack</span>,
                 having built numerous impactful projects across these dynamic technologies.
               </p>
-            </motion.div>
+            </div>
 
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              animate={inView ? 'visible' : 'hidden'}
-              custom={2}
-              className="glass-card rounded-2xl p-6 border border-neon-purple/10"
+            <div
+              ref={(el) => (cardsRef.current[1] = el)}
+              className="glass-card rounded-2xl p-7 border border-mint/8"
             >
-              <p className="text-slate-300 leading-relaxed text-base">
-                My technical curiosity extends deeply into the realm of Artificial Intelligence. I am highly specialized in 
-                <span className="text-neon-cyan font-semibold"> building, training, and exploring</span> cutting-edge 
-                <span className="text-neon-blue font-semibold"> AI models</span>, constantly pushing the boundaries of 
+              <p className="text-steel leading-relaxed text-[15px]">
+                My technical curiosity extends deeply into the realm of Artificial Intelligence. I am highly specialized in
+                <span className="text-gold-light font-semibold"> building, training, and exploring</span> cutting-edge
+                <span className="text-mint font-semibold"> AI models</span>, constantly pushing the boundaries of
                 intelligent and data-driven solutions.
               </p>
-            </motion.div>
+            </div>
 
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              animate={inView ? 'visible' : 'hidden'}
-              custom={3}
-              className="glass-card rounded-2xl p-6 border border-neon-cyan/10"
+            <div
+              ref={(el) => (cardsRef.current[2] = el)}
+              className="glass-card rounded-2xl p-7 border border-sakura/8"
             >
-              <p className="text-slate-300 leading-relaxed text-base">
-                Beyond development and AI, I am actively diving into the dynamic field of 
-                <span className="text-neon-purple font-semibold"> Cybersecurity</span>. I am passionately learning and 
+              <p className="text-steel leading-relaxed text-[15px]">
+                Beyond development and AI, I am actively diving into the dynamic field of
+                <span className="text-sakura font-semibold"> Cybersecurity</span>. I am passionately learning and
                 exploring modern security principles to understand how to build robust, resilient, and secure digital landscapes.
               </p>
-            </motion.div>
+            </div>
 
-            {/* Terminal block */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              animate={inView ? 'visible' : 'hidden'}
-              custom={4}
-              className="bg-dark-900 rounded-2xl p-5 border border-white/5 font-mono text-sm"
+            {/* Terminal */}
+            <div
+              ref={(el) => (cardsRef.current[3] = el)}
+              className="rounded-2xl p-5 border border-white/[0.04] font-mono text-sm"
+              style={{ background: 'rgba(5, 8, 22, 0.8)' }}
             >
               <div className="flex gap-2 mb-3">
-                <span className="w-3 h-3 rounded-full bg-red-500/80" />
-                <span className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                <span className="w-3 h-3 rounded-full bg-green-500/80" />
+                <span className="w-3 h-3 rounded-full bg-red-500/60" />
+                <span className="w-3 h-3 rounded-full bg-yellow-500/60" />
+                <span className="w-3 h-3 rounded-full bg-green-500/60" />
               </div>
-              <div className="text-slate-500">$ <span className="text-neon-cyan">cat</span> ~/about.json</div>
-              <div className="mt-2 text-slate-400">
-                <div><span className="text-neon-blue">&quot;name&quot;</span>: <span className="text-neon-cyan">&quot;Rajdeep Biswas&quot;</span>,</div>
-                <div><span className="text-neon-blue">&quot;role&quot;</span>: <span className="text-neon-cyan">&quot;Software Developer&quot;</span>,</div>
-                <div><span className="text-neon-blue">&quot;focus&quot;</span>: [<span className="text-neon-cyan">&quot;Backend&quot;</span>, <span className="text-neon-cyan">&quot;AI/ML&quot;</span>],</div>
-                <div><span className="text-neon-blue">&quot;status&quot;</span>: <span className="text-green-400">&quot;Available ✓&quot;</span></div>
+              <div className="text-steel/50">$ <span className="text-mint/70">cat</span> ~/about.json</div>
+              <div className="mt-2 text-steel/70">
+                <div><span className="text-gold/80">&quot;name&quot;</span>: <span className="text-mint/70">&quot;Rajdeep Biswas&quot;</span>,</div>
+                <div><span className="text-gold/80">&quot;role&quot;</span>: <span className="text-mint/70">&quot;Software Developer&quot;</span>,</div>
+                <div><span className="text-gold/80">&quot;focus&quot;</span>: [<span className="text-mint/70">&quot;Backend&quot;</span>, <span className="text-mint/70">&quot;AI/ML&quot;</span>],</div>
+                <div><span className="text-gold/80">&quot;status&quot;</span>: <span className="text-green-400/70">&quot;Available ✓&quot;</span></div>
               </div>
-            </motion.div>
+            </div>
           </div>
 
           {/* Right: Stats + Highlights */}
           <div className="space-y-8">
-            {/* Stats */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              animate={inView ? 'visible' : 'hidden'}
-              custom={1}
-              className="grid grid-cols-2 gap-4"
-            >
-              {stats.map((stat, i) => (
+            {/* Stats grid */}
+            <div ref={statsRef} className="grid grid-cols-2 gap-4">
+              {stats.map((stat) => (
                 <motion.div
                   key={stat.label}
-                  className="glass-card rounded-2xl p-5 border border-white/5 text-center hover:border-neon-blue/20 transition-all duration-300 group"
-                  whileHover={{ y: -4, scale: 1.02 }}
-                  custom={i}
+                  className="glass-card rounded-2xl p-6 border border-white/[0.04] text-center glass-card-hover"
+                  whileHover={{ scale: 1.03 }}
                 >
-                  <div className="text-2xl mb-1">{stat.icon}</div>
-                  <div className="font-display font-black text-3xl gradient-text">{stat.value}</div>
-                  <div className="text-slate-400 text-xs mt-1">{stat.label}</div>
+                  <div className="text-xl mb-2 opacity-80">{stat.icon}</div>
+                  <div className="font-display font-black text-3xl gradient-text-gold">{stat.value}</div>
+                  <div className="text-steel/50 text-xs mt-1 font-mono tracking-wider">{stat.label}</div>
                 </motion.div>
               ))}
-            </motion.div>
+            </div>
 
-            {/* Highlight cards */}
+            {/* Highlights */}
             {highlights.map((h, i) => (
               <motion.div
                 key={h.title}
-                variants={fadeUp}
-                initial="hidden"
-                animate={inView ? 'visible' : 'hidden'}
-                custom={i + 2}
-                className={`rounded-2xl p-5 border ${h.border} bg-gradient-to-br ${h.color} flex gap-4 items-start group`}
-                whileHover={{ x: 8, scale: 1.01 }}
+                ref={(el) => (highlightsRef.current[i] = el)}
+                className="rounded-2xl p-6 border border-white/[0.04] flex gap-4 items-start glass-card glass-card-hover"
+                whileHover={{ x: 6 }}
               >
-                <div className={`w-10 h-10 rounded-xl bg-dark-800/50 flex items-center justify-center flex-shrink-0 ${h.iconColor}`}>
-                  <h.icon size={20} />
+                <div
+                  className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                  style={{ background: `${h.color}12`, border: `1px solid ${h.color}25` }}
+                >
+                  <h.icon size={20} style={{ color: h.color }} />
                 </div>
                 <div>
-                  <h4 className="font-display font-bold text-white mb-1">{h.title}</h4>
-                  <p className="text-slate-400 text-sm leading-relaxed">{h.desc}</p>
+                  <h4 className="font-display font-bold text-[#ccd6f6] mb-1">{h.title}</h4>
+                  <p className="text-steel/70 text-sm leading-relaxed">{h.desc}</p>
                 </div>
               </motion.div>
             ))}

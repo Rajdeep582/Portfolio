@@ -1,6 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Menu, X, Code2 } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const navLinks = [
   { label: 'Home', href: '#home' },
@@ -15,11 +19,22 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const navRef = useRef(null);
 
   useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(navRef.current, {
+        y: -100,
+        opacity: 0,
+        duration: 1,
+        delay: 0.2,
+        ease: 'power3.out',
+      });
+    });
+
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
-      const sections = navLinks.map(l => l.href.slice(1));
+      const sections = navLinks.map((l) => l.href.slice(1));
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
         if (el && window.scrollY >= el.offsetTop - 120) {
@@ -29,32 +44,29 @@ const Navbar = () => {
       }
     };
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    return () => {
+      ctx.revert();
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   const handleNavClick = (href) => {
     setIsOpen(false);
     const element = document.querySelector(href);
     if (element) {
-      const offset = 80; // Navbar height
+      const offset = 80;
       const bodyRect = document.body.getBoundingClientRect().top;
       const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
+      const offsetPosition = elementRect - bodyRect - offset;
+      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
     }
   };
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.8, ease: 'easeOut' }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+    <nav
+      ref={navRef}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${
         scrolled ? 'nav-glass' : 'bg-transparent'
       }`}
     >
@@ -63,18 +75,14 @@ const Navbar = () => {
           {/* Logo */}
           <motion.div
             className="flex items-center gap-2 group cursor-pointer"
-            whileHover={{ scale: 1.05 }}
+            whileHover={{ scale: 1.03 }}
             onClick={() => handleNavClick('#home')}
           >
             <div className="relative">
-              <Code2 size={28} className="text-neon-blue" />
-              <motion.div
-                className="absolute inset-0 rounded-full blur-md bg-neon-blue/30"
-                animate={{ scale: [1, 1.3, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              />
+              <Code2 size={24} className="text-mint" />
+              <div className="absolute inset-0 rounded-full blur-md bg-mint/20 animate-breathe" />
             </div>
-            <span className="font-display font-bold text-xl gradient-text tracking-wider">
+            <span className="font-display font-bold text-lg text-transparent bg-clip-text bg-gradient-to-r from-mint to-neon-blue tracking-wider">
               R.Biswas
             </span>
           </motion.div>
@@ -85,10 +93,10 @@ const Navbar = () => {
               <motion.button
                 key={link.href}
                 onClick={() => handleNavClick(link.href)}
-                className={`nav-link font-medium text-sm tracking-wider transition-colors duration-300 ${
+                className={`nav-link font-medium text-xs tracking-[0.15em] uppercase transition-colors duration-400 ${
                   activeSection === link.href.slice(1)
-                    ? 'text-neon-blue'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'text-mint'
+                    : 'text-steel hover:text-white'
                 }`}
                 whileHover={{ y: -2 }}
               >
@@ -97,8 +105,8 @@ const Navbar = () => {
             ))}
             <motion.button
               onClick={() => handleNavClick('#contact')}
-              className="btn-neon px-5 py-2 rounded-lg border border-neon-blue/50 text-neon-blue text-sm font-semibold hover:bg-neon-blue/10 transition-all duration-300"
-              whileHover={{ scale: 1.05, boxShadow: '0 0 20px rgba(0,212,255,0.4)' }}
+              className="btn-cinematic px-5 py-2 rounded-lg border border-mint/30 text-mint text-xs font-semibold tracking-wider uppercase hover:bg-mint/10 transition-all duration-400"
+              whileHover={{ scale: 1.05, boxShadow: '0 0 20px rgba(100,255,218,0.2)' }}
               whileTap={{ scale: 0.95 }}
             >
               Let's Connect
@@ -107,29 +115,29 @@ const Navbar = () => {
 
           {/* Mobile menu button */}
           <button
-            className="md:hidden text-white p-2 relative z-[60] active:scale-95 transition-transform"
+            className="md:hidden text-mint p-2 relative z-[60] active:scale-95 transition-transform"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >
-            {isOpen ? <X size={24} className="pointer-events-none" /> : <Menu size={24} className="pointer-events-none" />}
+            {isOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
 
       {/* Mobile Menu */}
       <div
-        className={`md:hidden absolute top-full left-0 w-full nav-glass overflow-hidden transition-all duration-500 border-t border-neon-blue/10`}
+        className="md:hidden absolute top-full left-0 w-full bg-void/95 backdrop-blur-xl overflow-hidden transition-all duration-500 border-t border-mint/10"
         style={{ maxHeight: isOpen ? '400px' : '0', opacity: isOpen ? 1 : 0 }}
       >
-        <div className="px-4 py-4 space-y-3">
-          {navLinks.map((link, i) => (
+        <div className="px-4 py-4 space-y-2">
+          {navLinks.map((link) => (
             <button
               key={link.href}
               onClick={() => handleNavClick(link.href)}
-              className={`block w-full text-left py-2 px-3 rounded-lg text-sm font-medium transition-colors ${
+              className={`block w-full text-left py-2.5 px-4 rounded-lg text-sm font-medium tracking-wider transition-all duration-300 ${
                 activeSection === link.href.slice(1)
-                  ? 'text-neon-blue bg-neon-blue/10'
-                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+                  ? 'text-mint bg-mint/10'
+                  : 'text-steel hover:text-mint hover:bg-white/5'
               }`}
             >
               {link.label}
@@ -137,7 +145,7 @@ const Navbar = () => {
           ))}
         </div>
       </div>
-    </motion.nav>
+    </nav>
   );
 };
 
